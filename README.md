@@ -25,11 +25,11 @@ EventBridge Scheduler ──▶ Lambda ──▶ DailyColor (12 signs per day)
 | Photos | Amazon S3, private bucket, per-user prefix |
 | Daily job | Amazon EventBridge Scheduler → AWS Lambda |
 | Secrets | SSM Parameter Store via Amplify `secret()` |
-| Region | `us-east-1` (Brazil, United States and Europe) |
+| Region | `us-east-2` (Ohio), the AWS project home region — [iOS ADR 0010](https://github.com/crlsribeiro/the-closet-select-ios/blob/develop/docs/adr/0010-region-us-east-2-account-home-region.md) |
 
 The look engine, the 30-day report and the morning notification run **on the iPhone**. The backend stores data, keeps third-party keys away from the app and runs scheduled jobs.
 
-Architecture decisions live in the iOS repository: [ADRs 0006–0009](https://github.com/crlsribeiro/the-closet-select-ios/tree/develop/docs/adr). Backend-only decisions live in [`docs/adr`](docs/adr).
+Architecture decisions live in the iOS repository: [ADRs 0006–0010](https://github.com/crlsribeiro/the-closet-select-ios/tree/develop/docs/adr). Backend-only decisions live in [`docs/adr`](docs/adr).
 
 ## Environments
 
@@ -46,7 +46,11 @@ No one deploys shared environments from a laptop. CI reaches AWS through GitHub 
 
 ```bash
 ./scripts/bootstrap.sh
+aws login --region us-east-2
+npx ampx sandbox
 ```
+
+The account's region `us-east-2` must be bootstrapped once (Amplify console → "Start setup"). `npx ampx sandbox` deploys your personal backend and writes `amplify_outputs.json` (git-ignored). Stop watching with Ctrl+C; answer **N** to keep the resources.
 
 The script installs the tools from the `Brewfile`, the Node version from `mise.toml` / `.nvmrc`, and the npm dependencies.
 
