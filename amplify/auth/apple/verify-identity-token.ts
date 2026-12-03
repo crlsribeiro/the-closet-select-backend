@@ -11,8 +11,8 @@ export class AppleTokenError extends Error {
 }
 
 export interface VerifyOptions {
-  /** The app's bundle identifier (the Sign in with Apple client id). */
-  audience: string;
+  /** The app bundle identifier(s) accepted as the token audience (Sign in with Apple client id). */
+  audience: string | string[];
   /** The raw nonce the app generated; the token carries its SHA-256 hash. */
   rawNonce: string;
   /** Verification key. Defaults to Apple's published keys. */

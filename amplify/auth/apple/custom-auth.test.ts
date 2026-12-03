@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   type ChallengeSession,
+  appleClientIds,
   decideAuthChallenge,
   MAX_ATTEMPTS,
   validateAppleSignUp,
@@ -113,5 +114,15 @@ describe('validateAppleSignUp', () => {
     await expect(validateAppleSignUp({ validationData: {}, userAttributes: { email: 'a@b.com' }, verify }))
       .resolves.toEqual({ autoConfirmUser: false, autoVerifyEmail: false });
     expect(verify).not.toHaveBeenCalled();
+  });
+});
+
+describe('appleClientIds', () => {
+  it('Given a comma-separated list, then it returns the trimmed bundle ids', () => {
+    expect(appleClientIds({ APPLE_CLIENT_IDS: 'a.dev, a.qa ,a' })).toEqual(['a.dev', 'a.qa', 'a']);
+  });
+
+  it('Given no configuration, then it throws', () => {
+    expect(() => appleClientIds({})).toThrow(/APPLE_CLIENT_IDS/);
   });
 });

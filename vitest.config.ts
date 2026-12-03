@@ -7,7 +7,7 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'lcov'],
       include: ['amplify/**/*.ts'],
-      exclude: ['amplify/**/*.test.ts', 'amplify/backend.ts', 'amplify/**/resource.ts'],
+      exclude: ['amplify/**/*.test.ts', 'amplify/backend.ts', 'amplify/**/resource.ts', 'amplify/auth/triggers/*.ts'],
     },
   },
 });
